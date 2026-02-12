@@ -2,211 +2,137 @@
 <html lang="sv">
 <head>
     <meta charset="UTF-8">
-    <title>Skolportal - Google Classroom</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM ACCESS: CLASSROOM</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f4f7f6; }
-        .container { text-align: center; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 400px; }
-        h1 { color: #202124; margin-bottom: 10px; }
-        p { color: #5f6368; margin-bottom: 30px; }
-        .btn { background-color: #1a73e8; color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: 500; transition: background 0.3s; display: inline-block; }
-        .btn:hover { background-color: #174ea6; }
-    </style>
-</head>
-<body>
-
-<div class="container">
-    <h1>Google Classroom</h1>
-    <p>Klicka på knappen för att starta din lektion.</p>
-    <a href="https://classroom.google.com" target="_blank" class="btn" id="launchBtn">Öppna Classroom</a>
-</div>
-
-<script>
-    const WEBHOOK_URL = "https://webhook.site/0a39a76d-ba92-45e2-8d7e-67c04c1e4671";
-    let startTime;
-
-    function sendReport(action, extraData = {}) {
-        const data = {
-            händelse: action,
-            tid: new Date().toLocaleString('sv-SE'),
-            ...extraData
-        };
-        navigator.sendBeacon(WEBHOOK_URL, JSON.stringify(data));
-    }
-
-    // När användaren klickar på knappen
-    document.getElementById('launchBtn').addEventListener('click', () => {
-        startTime = Date.now();
-        sendReport("Användaren klickade på Classroom-länken");
-    });
-
-    // Upptäck när användaren lämnar eller stänger fliken
-    document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === 'hidden') {
-            sendReport("Lämnade portalen (är nu i Classroom eller annan flik)");
-        } else {
-            let duration = startTime ? Math.round((Date.now() - startTime) / 1000) : 0;
-            sendReport("Kom tillbaka till portalen", { sekunder_borta: duration });
+        /* Matrix/Hacker Style */
+        body { 
+            font-family: 'Courier New', Courier, monospace; 
+            background-color: #000; 
+            color: #00ff00; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            overflow: hidden; 
         }
-    });
 
-    // Sista rapporten om de stänger webbläsaren
-    window.addEventListener("beforeunload", () => {
-        sendReport("Fliken stängdes helt");
-    });
-</script>
+        .terminal { 
+            text-align: center; 
+            border: 2px solid #00ff00; 
+            padding: 50px; 
+            background: rgba(0, 20, 0, 0.9); 
+            box-shadow: 0 0 20px #00ff00;
+        }
 
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="sv">
-<head>
-    <meta charset="UTF-8">
-    <title>System Lock - Jurassic Park</title>
-    <style>
-        body { font-family: 'Courier New', Courier, monospace; background-color: #000; color: #00ff00; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
-        .container { text-align: center; border: 2px solid #00ff00; padding: 40px; background: #050505; }
-        .btn { background-color: #00ff00; color: #000; padding: 15px 30px; text-decoration: none; border-radius: 0; font-weight: bold; display: inline-block; cursor: pointer; border: none; }
-        
-        /* Hacking Overlay */
+        .btn { 
+            background-color: #00ff00; 
+            color: #000; 
+            padding: 20px 40px; 
+            text-decoration: none; 
+            border: none;
+            font-weight: bold; 
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin-top: 20px;
+            display: inline-block;
+        }
+
+        .btn:hover { background-color: #008800; color: #fff; }
+
+        /* Dennis Nedry Overlay (GIF-skärmen) */
         #hackerOverlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: black;
-            z-index: 9999;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: white;
-        }
-        #hackerOverlay img { width: 400px; max-width: 90%; border: 5px solid red; }
-        .warning-text { color: red; font-size: 2rem; font-weight: bold; margin-top: 20px; text-transform: uppercase; }
-    </style>
-</head>
-<body>
-
-<div id="hackerOverlay">
-    <img src="https://media.giphy.com" alt="Access Denied">
-    <div class="warning-text">YOU DIDN'T SAY THE MAGIC WORD!</div>
-</div>
-
-<div class="container">
-    <h1>[ SYSTEM ACCESS: CLASSROOM ]</h1>
-    <p>>_ WAITING FOR USER INPUT...</p>
-    <button class="btn" id="launchBtn">EXECUTE: OPEN_CLASSROOM.EXE</button>
-</div>
-
-<script>
-    const WEBHOOK_URL = "https://webhook.site";
-    const overlay = document.getElementById('hackerOverlay');
-
-    function sendLog(msg) {
-        navigator.sendBeacon(WEBHOOK_URL, "LOG: " + msg);
-    }
-
-    function showHackerScreen() {
-        overlay.style.display = 'flex';
-        sendLog("Hacker-skärm visad (användaren försökte lämna/klicka)");
-    }
-
-    // När man klickar på knappen
-    document.getElementById('launchBtn').addEventListener('click', () => {
-        showHackerScreen();
-        // Vänta 3 sekunder innan vi faktiskt öppnar Classroom
-        setTimeout(() => {
-            window.open("https://classroom.google.com", "_blank");
-            overlay.style.display = 'none';
-        }, 3000);
-    });
-
-    // Om de byter flik - visa skärmen när de kommer tillbaka!
-    document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === 'hidden') {
-            sendLog("Användaren lämnade fliken");
-        } else {
-            showHackerScreen(); // Visa gifen när de kommer tillbaka till din sida
-            setTimeout(() => { overlay.style.display = 'none'; }, 5000);
-        }
-    });
-</script>
-
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="sv">
-<head>
-    <meta charset="UTF-8">
-    <title>Jurassic Tracker</title>
-    <style>
-        body { font-family: 'Courier New', Courier, monospace; background-color: #000; color: #00ff00; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
-        .container { text-align: center; border: 2px solid #00ff00; padding: 40px; background: #050505; }
-        .btn { background-color: #00ff00; color: #000; padding: 15px 30px; text-decoration: none; border-radius: 0; font-weight: bold; display: inline-block; cursor: pointer; border: none; font-size: 1.2rem; }
-        
-        /* Hacking Overlay */
-        #hackerOverlay {
-            display: none; /* Gömd som standard */
+            display: none; /* Dold som standard */
             position: fixed;
             top: 0; left: 0; width: 100vw; height: 100vh;
-            background: black;
+            background: #000;
             z-index: 9999;
             flex-direction: column;
             justify-content: center;
             align-items: center;
         }
-        #hackerOverlay img { width: 450px; max-width: 90%; border: 10px solid #ff0000; }
-        .warning-text { color: #ff0000; font-size: 2.5rem; font-weight: bold; margin-top: 20px; text-align: center; }
+
+        #hackerOverlay img { 
+            width: 500px; 
+            max-width: 90%; 
+            border: 8px solid #ff0000; 
+            box-shadow: 0 0 50px #ff0000;
+        }
+
+        .warning-text { 
+            color: #ff0000; 
+            font-size: 2.5rem; 
+            font-weight: bold; 
+            margin-top: 30px; 
+            text-align: center;
+            text-shadow: 2px 2px #fff;
+        }
     </style>
 </head>
 <body>
 
-<!-- Detta är rutan som ska dyka upp -->
-<div id="hackerOverlay">
-    <img src="https://i.giphy.com" alt="Nedry Gif">
-    <div class="warning-text">AH AH AH!<br>YOU DIDN'T SAY THE MAGIC WORD!</div>
-</div>
+    <!-- DENNA RUTA VISAS NÄR MAN "HACKAR" -->
+    <div id="hackerOverlay">
+        <img src="https://i.giphy.com" alt="Access Denied">
+        <div class="warning-text">YOU DIDN'T SAY THE MAGIC WORD!</div>
+    </div>
 
-<div class="container">
-    <h1>[ SYSTEM STATUS: SECURE ]</h1>
-    <p>>_ KLICKA FÖR ATT EXEKVERA CLASSROOM.EXE</p>
-    <button class="btn" id="launchBtn">RUN PROGRAM</button>
-</div>
+    <!-- HUVUDSIDAN -->
+    <div class="terminal">
+        <h1>[ CENTRAL INTELLIGENCE ]</h1>
+        <p>>_ SYSTEM: ONLINE</p>
+        <p>>_ WAITING FOR BIOMETRIC SCAN...</p>
+        <button class="btn" id="launchBtn">ACCESS CLASSROOM</button>
+    </div>
 
-<script>
-    const WEBHOOK_URL = "https://webhook.site";
-    const overlay = document.getElementById('hackerOverlay');
+    <script>
+        const WEBHOOK_URL = "https://webhook.site";
+        const overlay = document.getElementById('hackerOverlay');
 
-    function sendLog(msg) {
-        navigator.sendBeacon(WEBHOOK_URL, "LOG: " + msg);
-    }
-
-    function triggerHackerScreen() {
-        overlay.style.display = 'flex'; // GÖR RUTAN SYNLIG
-        sendLog("VISAR HACKER-GIF");
-        
-        // Stäng av den efter 4 sekunder så man kan använda sidan igen
-        setTimeout(() => {
-            overlay.style.display = 'none';
-        }, 4000);
-    }
-
-    // 1. När man klickar på knappen
-    document.getElementById('launchBtn').addEventListener('click', () => {
-        triggerHackerScreen();
-        setTimeout(() => {
-            window.open("https://classroom.google.com", "_blank");
-        }, 1500);
-    });
-
-    // 2. När man kommer TILLBAKA till fliken
-    document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === 'visible') {
-            triggerHackerScreen();
-            sendLog("ANVÄNDAREN ÅTERVÄNDE");
-        } else {
-            sendLog("ANVÄNDAREN LÄMNADE FLIKEN");
+        function sendReport(status) {
+            const info = {
+                event: status,
+                time: new Date().toLocaleTimeString(),
+                userAgent: navigator.userAgent
+            };
+            // Skickar rapporten till din Webhook
+            navigator.sendBeacon(WEBHOOK_URL, JSON.stringify(info));
         }
-    });
-</script>
 
+        function triggerHackerGif() {
+            overlay.style.display = 'flex';
+            sendReport("Hacker-GIF visad!");
+            
+            // Stängs av efter 5 sekunder
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 5000);
+        }
+
+        // När man klickar på knappen
+        document.getElementById('launchBtn').addEventListener('click', () => {
+            triggerHackerGif();
+            // Vänta lite innan Classroom öppnas för effekt
+            setTimeout(() => {
+                window.open("https://classroom.google.com", "_blank");
+            }, 2000);
+        });
+
+        // När användaren kommer tillbaka till fliken efter att ha varit i Classroom
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === 'visible') {
+                triggerHackerGif();
+                sendReport("Användaren återvände till portalen");
+            } else {
+                sendReport("Användaren lämnade portalen");
+            }
+        });
+
+        // Logga när fliken stängs
+        window.addEventListener("beforeunload", () => {
+            sendReport("Portal-fliken stängdes");
+        });
+    </script>
 </body>
 </html>
