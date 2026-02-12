@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>Skolportal - Google Classroom</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f4f7f6; }
+        .container { text-align: center; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 400px; }
+        h1 { color: #202124; margin-bottom: 10px; }
+        p { color: #5f6368; margin-bottom: 30px; }
+        .btn { background-color: #1a73e8; color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: 500; transition: background 0.3s; display: inline-block; }
+        .btn:hover { background-color: #174ea6; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Google Classroom</h1>
+    <p>Klicka på knappen för att starta din lektion.</p>
+    <a href="https://classroom.google.com" target="_blank" class="btn" id="launchBtn">Öppna Classroom</a>
+</div>
+
+<script>
+    const WEBHOOK_URL = "https://webhook.site/0a39a76d-ba92-45e2-8d7e-67c04c1e4671";
+    let startTime;
+
+    function sendReport(action, extraData = {}) {
+        const data = {
+            händelse: action,
+            tid: new Date().toLocaleString('sv-SE'),
+            ...extraData
+        };
+        navigator.sendBeacon(WEBHOOK_URL, JSON.stringify(data));
+    }
+
+    // När användaren klickar på knappen
+    document.getElementById('launchBtn').addEventListener('click', () => {
+        startTime = Date.now();
+        sendReport("Användaren klickade på Classroom-länken");
+    });
+
+    // Upptäck när användaren lämnar eller stänger fliken
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === 'hidden') {
+            sendReport("Lämnade portalen (är nu i Classroom eller annan flik)");
+        } else {
+            let duration = startTime ? Math.round((Date.now() - startTime) / 1000) : 0;
+            sendReport("Kom tillbaka till portalen", { sekunder_borta: duration });
+        }
+    });
+
+    // Sista rapporten om de stänger webbläsaren
+    window.addEventListener("beforeunload", () => {
+        sendReport("Fliken stängdes helt");
+    });
+</script>
+
+</body>
+</html>
